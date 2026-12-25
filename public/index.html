@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة الحصة | دخول</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23ffd55c'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='%230a1f44' font-family='sans-serif'%3E%D8%AD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="hero">
+  <header class="hero-top">
+    <span class="logo">ح</span>
+    <div class="name">منصة الحصة<small>المعلم يسأل · الطلاب يجاوبون · وأنت تشوف الكل</small></div>
+    <div class="links">
+      <button class="btn btn-sm btn-ghost" style="color:#d7e3f7" id="toTeacher">دخول المعلم</button>
+      <button class="btn btn-sm btn-primary" id="toSignup">حساب جديد</button>
+    </div>
+  </header>
+
+  <div class="hero-body">
+    <div>
+      <h1>سؤال واحد…<br>وكل طلابك <em>يجاوبون</em> في نفس اللحظة</h1>
+      <p class="hero-sub">ابعث رقم الحصة، وطلابك يكتبون ويرسمون من أي جهاز، وتتابع سبوراتهم كلها على شاشتك.</p>
+
+      <form class="join-row" id="joinForm">
+        <input class="input" id="sCode" inputmode="numeric" maxlength="5" placeholder="00000" dir="ltr" aria-label="رقم الحصة">
+        <button class="btn" type="submit">ادخل</button>
+      </form>
+      <div class="hero-feats">
+        <span>بدون تطبيق</span><span>بدون حساب للطالب</span><span>عربي بالكامل</span><span>سبورة لكل طالب</span>
+      </div>
+
+      <div class="hero-card" style="margin-top:22px;display:none" id="stepTwo">
+        <h2>كمّل دخولك</h2>
+        <p class="hint">اسمك + لون صورتك. الرقم السري اختياري ويمنع غيرك يستخدم اسمك.</p>
+        <div class="alert" id="sAlert"></div>
+        <label class="field"><span>اسمك</span>
+          <input class="input" id="sName" autocomplete="name" placeholder="اسمك الكامل كما في الصف"></label>
+        <label class="field"><span>اختر لون صورتك</span>
+          <div class="avatars" id="avatars"></div></label>
+        <label class="field"><span>رقم سري (اختياري)</span>
+          <input class="input" id="sPin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••" dir="ltr"></label>
+        <button class="btn btn-primary btn-block" id="sSubmit" type="button">دخول الحصة</button>
+      </div>
+    </div>
+
+    <div>
+      <section class="hero-card" id="teacherCard">
+        <h2>دخول المعلم</h2>
+        <p class="hint">سجّل دخولك، أنشئ صف، وابدأ الأسئلة.</p>
+        <div class="tabs">
+          <button type="button" id="tabLogin" class="on">تسجيل دخول</button>
+          <button type="button" id="tabRegister">حساب جديد</button>
+        </div>
+        <div class="alert" id="tAlert"></div>
+        <form id="teacherForm" autocomplete="on">
+          <label class="field" id="nameField" hidden><span>اسم المعلم</span>
+            <input class="input" id="tName" name="name" autocomplete="name" placeholder="مثال: أ. سارة العتيبي"></label>
+          <label class="field"><span>البريد الإلكتروني</span>
+            <input class="input" id="tEmail" name="email" type="email" autocomplete="email" placeholder="teacher@school.sa" dir="ltr"></label>
+          <label class="field"><span>كلمة المرور</span>
+            <input class="input" id="tPass" name="password" type="password" autocomplete="current-password" placeholder="٦ أحرف على الأقل" dir="ltr"></label>
+          <button class="btn btn-primary btn-block" id="tSubmit" type="submit">تسجيل الدخول</button>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step"><b>١</b><h3>افتح حصة</h3><p>سجّل دخولك، اختر الصف، ويطلع لك رقم حصة من ٥ أرقام مع QR.</p></div>
+    <div class="step"><b>٢</b><h3>الطلاب يدخلون</h3><p>يفتحون الرابط، يكتبون رقم الحصة واسمهم، ويختارون لون صورتهم. بدون تسجيل.</p></div>
+    <div class="step"><b>٣</b><h3>اسأل وتابع</h3><p>اكتب السؤال، شوف السبورات والإجابات لحظيًا، صحّح، وأعطِ نجمة.</p></div>
+  </div>
+</div>
+<script>
+(function () {
+  var mode = 'login';
+  var tabLogin = document.getElementById('tabLogin');
+  var tabRegister = document.getElementById('tabRegister');
+  var nameField = document.getElementById('nameField');
+  var submit = document.getElementById('tSubmit');
+  var alertBox = document.getElementById('tAlert');
+
+  function setMode(next) {
+    mode = next;
+    tabLogin.classList.toggle('on', next === 'login');
+    tabRegister.classList.toggle('on', next === 'register');
+    nameField.hidden = next !== 'register';
+    submit.textContent = next === 'login' ? 'تسجيل الدخول' : 'إنشاء الحساب';
+    alertBox.className = 'alert';
+  }
+  tabLogin.onclick = function () { setMode('login'); };
+  tabRegister.onclick = function () { setMode('register'); };
+  document.getElementById('toTeacher').onclick = function () {
+    setMode('login');
+    document.getElementById('teacherCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    document.getElementById('tEmail').focus();
+  };
+  document.getElementById('toSignup').onclick = function () {
+    setMode('register');
+    document.getElementById('teacherCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    document.getElementById('tName').focus();
+  };
+
+  function showAlert(el, msg, kind) { el.textContent = msg; el.className = 'alert show ' + (kind || 'error'); }
+  function post(url, body) {
+    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), credentials: 'same-origin' })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.error || 'صار خطأ'); return d; }); });
+  }
+
+  // الصور الرمزية (لون + أول حرف)
+  var AVATARS = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'c10', 'c11', 'c12'];
+  var chosenAvatar = AVATARS[3];
+  var avatarsBox = document.getElementById('avatars');
+  AVATARS.forEach(function (key) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'av-' + key;
+    b.textContent = 'أ';
+    if (key === chosenAvatar) b.classList.add('on');
+    b.addEventListener('click', function () {
+      chosenAvatar = key;
+      Array.prototype.forEach.call(avatarsBox.children, function (c) { c.classList.remove('on'); });
+      b.classList.add('on');
+    });
+    avatarsBox.append(b);
+  });
+
+  document.getElementById('sCode').addEventListener('input', function (e) {
+    e.target.value = e.target.value.replace(/[^0-9]/g, '').slice(0, 5);
+  });
+
+  function openStepTwo() {
+    var code = document.getElementById('sCode').value.trim();
+    if (!/^[0-9]{5}$/.test(code)) { document.getElementById('sCode').focus(); return; }
+    document.getElementById('stepTwo').style.display = 'block';
+    document.getElementById('stepTwo').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(function () { document.getElementById('sName').focus(); }, 250);
+  }
+  document.getElementById('joinForm').addEventListener('submit', function (e) { e.preventDefault(); openStepTwo(); });
+
+  document.getElementById('sSubmit').addEventListener('click', function () {
+    var btn = this;
+    var payload = {
+      code: document.getElementById('sCode').value.trim(),
+      name: document.getElementById('sName').value.trim(),
+      pin: document.getElementById('sPin').value,
+      avatar: chosenAvatar
+    };
+    btn.disabled = true;
+    post('/api/student/join', payload)
+      .then(function () { location.href = '/student'; })
+      .catch(function (err) { showAlert(document.getElementById('sAlert'), err.message); btn.disabled = false; });
+  });
+
+  document.getElementById('teacherForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    alertBox.className = 'alert';
+    var payload = { email: document.getElementById('tEmail').value.trim(), password: document.getElementById('tPass').value };
+    if (mode === 'register') payload.name = document.getElementById('tName').value.trim();
+    submit.disabled = true;
+    post(mode === 'register' ? '/api/teacher/register' : '/api/teacher/login', payload)
+      .then(function () { location.href = '/teacher'; })
+      .catch(function (err) { showAlert(alertBox, err.message); })
+      .then(function () { submit.disabled = false; });
+  });
+
+  var prefill = new URLSearchParams(location.search).get('code');
+  if (prefill && /^[0-9]{5}$/.test(prefill)) {
+    document.getElementById('sCode').value = prefill;
+    openStepTwo();
+  }
+  fetch('/api/teacher/me', { credentials: 'same-origin' }).then(function (r) { if (r.ok) location.replace('/teacher'); }).catch(function () {});
+})();
+</script>
+</body>
+</html>

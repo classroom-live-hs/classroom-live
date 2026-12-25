@@ -1,0 +1,15 @@
+# نشر على Render — الخطة المجانية (بدون قرص دائم: البيانات تنمسح مع كل نشر)
+services:
+  - type: web
+    name: classroom-live
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "22.12.0"
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: SESSION_SECRET
+        generateValue: true

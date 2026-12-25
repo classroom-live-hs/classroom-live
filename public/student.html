@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>منصة الحصة | الطالب</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%230e9f6e'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='white' font-family='sans-serif'%3E%D8%AD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="nav">
+  <span class="logo">ح</span>
+  <span class="name" id="className">منصة الحصة</span>
+  <span class="spacer"></span>
+  <span class="pill timer-pill" id="timerChip" hidden>⏱ <b id="timerText">00:00</b></span>
+  <span class="conn" id="conn"><span class="dot"></span> <span id="connText">جارٍ الاتصال</span></span>
+  <button class="tool" id="logoutBtn">خروج</button>
+</header>
+
+<div class="student-wrap">
+  <section class="card me-bar">
+    <div class="avatar" id="myAvatar">؟</div>
+    <div>
+      <div class="who" id="myName">—</div>
+      <div class="sub" id="myClass">—</div>
+    </div>
+    <span class="spacer"></span>
+    <span class="pill blue" id="myPoints">٠ نقطة</span>
+    <span class="pill gold" id="myRank">—</span>
+  </section>
+
+  <div id="spotlight" hidden></div>
+
+  <section class="card pad" id="questionCard">
+    <div class="sec-title">سؤال المعلم</div>
+    <div id="questionBody"><div class="empty">انتظر… المعلم يجهّز السؤال.</div></div>
+  </section>
+
+  <section class="card pad" id="padCard">
+    <div class="sec-title">سبورتي <span class="count">اكتب أو ارسم بإيدك</span></div>
+    <div class="pad-tools">
+      <button class="swatch" data-color="#0f172a" style="background:#0f172a"></button>
+      <button class="swatch" data-color="#2563eb" style="background:#2563eb"></button>
+      <button class="swatch" data-color="#e11d48" style="background:#e11d48"></button>
+      <button class="swatch" data-color="#0e9f6e" style="background:#0e9f6e"></button>
+      <button class="swatch" data-color="#f59e0b" style="background:#f59e0b"></button>
+      <span class="sep"></span>
+      <button class="btn btn-sm btn-ghost" id="eraserBtn">ممحاة</button>
+      <button class="btn btn-sm btn-ghost" id="undoBtn">تراجع</button>
+      <button class="btn btn-sm btn-ghost" id="clearBtn">امسح الكل</button>
+      <span class="spacer"></span>
+      <span class="tiny muted" id="padStatus"></span>
+    </div>
+    <div class="pad-wrap">
+      <canvas id="pad"></canvas>
+      <div class="pad-lock" id="padLock" hidden><span>✋ المعلم أوقف الكتابة</span></div>
+    </div>
+    <input class="input" id="padNote" placeholder="تعليق قصير على إجابتك (اختياري)" style="margin-top:10px">
+    <div class="row" style="margin-top:10px">
+      <button class="btn btn-primary" id="padSend">أرسل إجابتي</button>
+      <span class="spacer"></span>
+      <span class="tiny muted">Ctrl + Enter</span>
+    </div>
+  </section>
+
+  <section class="card pad" id="boardCard">
+    <div class="sec-title">لوحة الترتيب <span class="count">أعلى ١٠</span></div>
+    <div class="rank-list" id="board"></div>
+  </section>
+</div>
+
+<script src="/student.js"></script>
+</body>
+</html>

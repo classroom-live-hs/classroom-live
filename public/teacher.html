@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة الحصة | لوحة المعلم</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23ffd55c'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='%230a1f44' font-family='sans-serif'%3E%D8%AD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="nav">
+  <span class="logo">ح</span>
+  <div>
+    <div class="name">منصة الحصة</div>
+    <div class="tiny" style="color:#9db4dd;margin-top:-4px">لوحة المعلم</div>
+  </div>
+  <select id="classSelect"></select>
+  <button class="btn btn-sm" id="newClassBtn">+ صف</button>
+  <nav class="nav-tools">
+    <button class="tool on" id="tabBoards" data-view="boards">السبورات</button>
+    <button class="tool" id="tabAnswers" data-view="answers">الإجابات</button>
+    <button class="tool" id="cheerBtn" title="أحسنت للجميع">تحفيز</button>
+    <button class="tool" id="lockAllBtn" title="إيقاف/فتح الكتابة للجميع">تحكم</button>
+    <button class="tool" id="exportBtn" title="كشف الحضور">حفظ وطباعة</button>
+    <button class="tool danger" id="endBtn">إنهاء الحصة</button>
+  </nav>
+  <span class="spacer"></span>
+  <span class="chip">رقم الحصة <b id="classCode">-----</b>
+    <button id="copyCode">نسخ</button>
+    <button id="qrBtn" disabled>QR</button>
+  </span>
+  <span class="conn" id="conn"><span class="dot"></span><span id="connText">جارٍ الاتصال</span></span>
+  <button class="tool" id="logoutBtn">خروج</button>
+</header>
+
+<div class="classbar">
+  <div>
+    <div class="title" id="className2">—</div>
+    <div class="meta" id="classMeta">—</div>
+  </div>
+  <span class="counter">✓ <b id="stAnswered">0</b> / <b id="stTotal">0</b> منتهى</span>
+  <span class="timer-pill" id="timerChip" hidden>⏱ <b id="timerText">00:00</b></span>
+  <div class="timer-set">
+    <button data-sec="60">١ د</button>
+    <button data-sec="120">٢ د</button>
+    <button data-sec="300">٥ د</button>
+    <button data-sec="0">إيقاف</button>
+  </div>
+  <span class="spacer"></span>
+  <span class="tiny muted" id="lockState"></span>
+</div>
+
+<main class="wrap">
+  <section class="stack">
+    <section class="card pad" id="composer">
+      <div class="sec-title">سؤال جديد <span class="count">يوصل لكل الطلاب لحظيًا</span></div>
+      <textarea class="input" id="qText" placeholder="اكتب السؤال هنا… مثال: اكتب تعريف الخلية في سطرين."></textarea>
+      <div class="row" style="margin-top:12px">
+        <button class="btn btn-primary" id="sendQ">أرسل السؤال للطلاب</button>
+        <span class="spacer"></span>
+        <span class="tiny muted">Ctrl + Enter</span>
+      </div>
+    </section>
+
+    <section id="activeQ"></section>
+    <div id="showcaseBar"></div>
+
+    <section class="card pad" id="boardsView">
+      <div class="sec-title">سبورات الطلاب <span class="count" id="boardsCount">0</span>
+        <span class="spacer"></span>
+        <span class="tiny muted">تتحدّث لحظيًا أثناء الرسم</span>
+      </div>
+      <div class="boards" id="boards"></div>
+    </section>
+
+    <section class="card pad" id="answersView" hidden>
+      <div class="sec-title">إجابات الطلاب <span class="count" id="ansCount">0</span></div>
+      <div class="answers" id="answers"></div>
+    </section>
+  </section>
+
+  <aside class="stack">
+    <section class="card pad-sm">
+      <div class="stat-grid">
+        <div class="stat"><b id="stOnline">0</b><span>متصل</span></div>
+        <div class="stat"><b id="stAnswered2">0</b><span>أجابوا</span></div>
+        <div class="stat"><b id="stTotal2">0</b><span>الطلاب</span></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn btn-sm" id="addStudentBtn">+ إضافة طالب</button>
+        <span class="spacer"></span>
+        <button class="btn btn-sm btn-ghost" id="resetBtn">تصفير النقاط</button>
+      </div>
+    </section>
+
+    <section class="card pad-sm">
+      <div class="sec-title">الأوائل <span class="count">النقاط</span></div>
+      <div class="podium" id="podium"></div>
+    </section>
+
+    <section class="card pad-sm">
+      <div class="sec-title">لوحة الترتيب</div>
+      <div class="rank-list" id="leaderboard"></div>
+    </section>
+
+    <section class="card pad-sm">
+      <div class="sec-title">طلاب الصف <span class="count" id="rosterCount">0</span></div>
+      <div class="roster" id="roster"></div>
+    </section>
+  </aside>
+</main>
+
+<script src="/vendor/qrcode.js"></script>
+<script src="/teacher.js"></script>
+</body>
+</html>

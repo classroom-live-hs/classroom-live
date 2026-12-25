@@ -1,0 +1,15 @@
+{
+  "name": "classroom-live",
+  "version": "0.2.0",
+  "private": true,
+  "description": "منصة الحصة: المعلم يفتح حصة، الطلاب يدخلون برقم الحصة، سبورة لكل طالب، والمعلم يصحح ويعطي نجوم لحظيًا",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "license": "UNLICENSED"
+}
