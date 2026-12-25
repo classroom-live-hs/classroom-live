@@ -72,6 +72,12 @@ CREATE TABLE IF NOT EXISTS showcase (
 CREATE INDEX IF NOT EXISTS idx_students_class ON students(class_id);
 CREATE INDEX IF NOT EXISTS idx_questions_class ON questions(class_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_answers_question ON answers(question_id, created_at);
+
+CREATE TABLE IF NOT EXISTS ai_summaries (
+  class_id   TEXT PRIMARY KEY REFERENCES classes(id) ON DELETE CASCADE,
+  payload    TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
 `);
 
 // ترقية تلقائية لقواعد البيانات القديمة
@@ -84,6 +90,10 @@ addColumn('students', 'locked', 'locked INTEGER NOT NULL DEFAULT 0');
 addColumn('classes', 'locked', 'locked INTEGER NOT NULL DEFAULT 0');
 addColumn('classes', 'timer_ends_at', 'timer_ends_at TEXT');
 addColumn('answers', 'board', 'board TEXT');
+addColumn('answers', 'ai_score', 'ai_score INTEGER');
+addColumn('answers', 'ai_note', 'ai_note TEXT');
+addColumn('answers', 'ai_verdict', 'ai_verdict TEXT');
+addColumn('answers', 'ai_state', "ai_state TEXT NOT NULL DEFAULT ''");
 
 const cache = new Map();
 function q(sql) {

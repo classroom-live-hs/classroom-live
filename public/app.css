@@ -400,3 +400,18 @@ textarea.input{resize:vertical;min-height:92px;line-height:1.7}
 .pad-bottom .sep{width:1px;height:24px;background:var(--line);margin:0 2px}
 .pad-wrap{background-image:repeating-linear-gradient(#fff 0 26px,#f1f5fb 26px 27px)}
 #pad{background:transparent}
+
+/* ================= الذكاء الاصطناعي ================= */
+.ai-box{margin-top:12px;border:1px dashed #c7d7f0;background:#f7fbff;border-radius:14px;padding:12px}
+.ai-head{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13.5px;color:#1e3a8a;margin-bottom:8px}
+.ai-badge{display:inline-grid;place-items:center;background:#e8efff;color:#1d4ed8;border-radius:8px;padding:2px 7px;font-size:11px;font-weight:800;letter-spacing:.04em}
+.ai-list{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.ai-q{display:flex;align-items:flex-start;gap:8px;text-align:start;background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 11px;font-size:14px;font-weight:700;color:var(--ink)}
+.ai-q:hover{border-color:#9dbef0;background:#f2f7ff}
+.ai-n{flex:none;width:20px;height:20px;border-radius:7px;background:#e8efff;color:#1d4ed8;display:grid;place-items:center;font-size:11px;font-weight:800}
+.ai-chip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 4px;background:#f7fbff;border:1px solid #cfe0f7;border-radius:12px;padding:8px 10px;font-size:13px}
+.ai-chip .ai-note{color:#334155;font-weight:700;font-size:12.5px}
+.ai-sum{font-size:14px;line-height:1.8;color:#1e293b;margin-top:10px}
+.ai-list2{margin-top:10px;font-size:13px}
+.ai-list2 b{display:block;margin-bottom:4px;color:#0f1a4a}
+.ai-list2 ul{margin:0;padding-inline-start:18px;color:#475569;line-height:1.7}

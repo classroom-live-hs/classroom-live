@@ -67,6 +67,15 @@
         <span class="spacer"></span>
         <span class="tiny muted">Ctrl + Enter</span>
       </div>
+      <div class="ai-box" id="aiGenBox" hidden>
+        <div class="ai-head"><span class="ai-badge">AI</span> توليد أسئلة من نص الدرس</div>
+        <textarea class="input" id="aiSource" placeholder="الصق نص الدرس أو عنوانه، ونقترح ٥ أسئلة جاهزة للإرسال."></textarea>
+        <div class="row" style="margin-top:8px">
+          <button class="btn btn-sm" id="aiGenBtn" type="button">اقترح ٥ أسئلة</button>
+          <span class="tiny muted" id="aiGenMsg"></span>
+        </div>
+        <div class="ai-list" id="aiList"></div>
+      </div>
     </section>
 
     <section id="activeQ"></section>
@@ -82,6 +91,14 @@
 
     <section class="card pad" id="answersView" hidden>
       <div class="sec-title">إجابات الطلاب <span class="count" id="ansCount">0</span></div>
+      <div class="ai-box" id="aiGradeBar" hidden style="margin-bottom:12px">
+        <div class="ai-head"><span class="ai-badge">AI</span> تصحيح تلقائي للإجابات المكتوبة</div>
+        <div class="row" style="margin-top:8px">
+          <input class="input" id="aiModelAnswer" placeholder="الإجابة النموذجية (اختياري — يخلي التصحيح أدق)">
+          <button class="btn btn-sm" id="aiGradeBtn" type="button">صحّح تلقائيًا</button>
+        </div>
+        <div class="tiny muted" style="margin-top:6px">الإجابات المكتوبة تُرسل لمزوّد الذكاء الاصطناعي للتصحيح، وأنت تعتمد أو تتجاهل كل اقتراح.</div>
+      </div>
       <div class="answers" id="answers"></div>
     </section>
   </section>
@@ -113,6 +130,13 @@
     <section class="card pad-sm">
       <div class="sec-title">طلاب الصف <span class="count" id="rosterCount">0</span></div>
       <div class="roster" id="roster"></div>
+    </section>
+
+    <section class="card pad-sm" id="aiSummaryCard" hidden>
+      <div class="sec-title">ملخص الصف <span class="ai-badge">AI</span></div>
+      <button class="btn btn-sm" id="aiSumBtn" type="button">حلّل الحصة</button>
+      <span class="tiny muted" id="aiSumMsg"></span>
+      <div id="aiSummaryBox"></div>
     </section>
   </aside>
 </main>
