@@ -159,8 +159,7 @@ function teacherState(cls) {
   const students = q('SELECT id, name, avatar, locked FROM students WHERE class_id = ? ORDER BY created_at, name').all(cls.id);
   const question = q('SELECT * FROM questions WHERE class_id = ? ORDER BY created_at DESC LIMIT 1').get(cls.id);
   const answers = question
-    ? q(`SELECT a.id, a.student_id, a.text, a.board, a.stars, a.review, a.note, a.created_at,
-                a.ai_score, a.ai_note, a.ai_verdict, a.ai_state, s.name AS student_name, s.avatar
+    ? q(`SELECT a.id, a.student_id, a.text, a.board, a.stars, a.review, a.note, a.created_at, s.name AS student_name, s.avatar
          FROM answers a JOIN students s ON s.id = a.student_id
          WHERE a.question_id = ? ORDER BY a.created_at`).all(question.id)
     : [];
@@ -191,8 +190,6 @@ function teacherState(cls) {
       id: a.id, studentId: a.student_id, studentName: a.student_name, avatar: a.avatar || '', text: a.text,
       stars: Number(a.stars || 0), review: a.review, note: a.note || '', createdAt: a.created_at,
       shown: a.id === shownId, board: parseBoard(a.board),
-      aiScore: a.ai_score == null ? null : Number(a.ai_score), aiNote: a.ai_note || '',
-      aiVerdict: a.ai_verdict || '', aiState: a.ai_state || '',
     })),
     roster: students.map((s) => {
       const a = byStudent.get(s.id);
@@ -706,93 +703,6 @@ route('POST', '/api/classes/:id/ai/questions', async (req, res) => {
   } catch (e) {
     fail(res, 502, 'تعذّر توليد الأسئلة: ' + e.message);
   }
-});
-
-route('POST', '/api/classes/:id/ai/grade', async (req, res) => {
-  const t = authTeacher(req, res); if (!t) return;
-  const cls = ownedClass(t.id, req.params.id); if (!cls) return fail(res, 404, 'الصف غير موجود');
-  if (!ai.enabled()) return fail(res, 503, 'الذكاء الاصطناعي غير مفعّل على هذه النسخة');
-  const body = await readJson(req);
-  const modelAnswer = cleanMultiline(body.modelAnswer, 1500);
-  const question = q('SELECT * FROM questions WHERE class_id = ? ORDER BY created_at DESC LIMIT 1').get(cls.id);
-  if (!question) return fail(res, 400, 'ما فيه سؤال لإجاباته');
-  const rows = q(`SELECT a.id, a.text, s.name AS student_name FROM answers a JOIN students s ON s.id = a.student_id
-                  WHERE a.question_id = ? AND TRIM(COALESCE(a.text, '')) <> '' ORDER BY a.created_at LIMIT 25`).all(question.id);
-  if (!rows.length) return fail(res, 400, 'ما فيه إجابات مكتوبة لتصحيحها (السبورات ما تنصحح آليًا)');
-  const results = await mapLimit(rows, 4, async (r) => {
-    try {
-      const g = await ai.gradeAnswer({ question: question.text, modelAnswer, answer: r.text });
-      q("UPDATE answers SET ai_score = ?, ai_note = ?, ai_verdict = ?, ai_state = 'suggested' WHERE id = ?")
-        .run(Math.round(g.score), g.note, g.verdict, r.id);
-      return { id: r.id, studentName: r.student_name, score: Math.round(g.score), verdict: g.verdict, note: g.note };
-    } catch (e) {
-      return { id: r.id, studentName: r.student_name, error: e.message };
-    }
-  });
-  broadcast(cls.id);
-  const okCount = results.filter((x) => !x.error).length;
-  json(res, 200, { ok: okCount > 0, graded: okCount, failed: results.length - okCount, results });
-});
-
-route('POST', '/api/answers/:id/ai/apply', async (req, res) => {
-  const t = authTeacher(req, res); if (!t) return;
-  const a = teacherAnswer(t.id, req.params.id); if (!a) return fail(res, 404, 'الإجابة غير موجودة');
-  const body = await readJson(req);
-  if (body.dismiss) {
-    q("UPDATE answers SET ai_state = 'dismissed' WHERE id = ?").run(a.id);
-    broadcast(a.class_id);
-    return json(res, 200, { ok: true, dismissed: true });
-  }
-  const review = REVIEWS.has(body.review) ? body.review : 'correct';
-  const note = cleanMultiline(body.note, 300);
-  q("UPDATE answers SET review = ?, note = ?, reviewed_at = ?, ai_state = 'applied' WHERE id = ?")
-    .run(review, note, new Date().toISOString(), a.id);
-  broadcast(a.class_id);
-  json(res, 200, { ok: true });
-});
-
-function classSnapshot(cls) {
-  const students = q(`SELECT s.id, s.name,
-      COALESCE(SUM(a.stars + CASE WHEN a.review = 'correct' THEN 2 ELSE 0 END), 0) AS points,
-      COUNT(a.id) AS answered
-    FROM students s LEFT JOIN answers a ON a.student_id = s.id
-    WHERE s.class_id = ? GROUP BY s.id ORDER BY points DESC`).all(cls.id);
-  const questions = q('SELECT id, text, status FROM questions WHERE class_id = ? ORDER BY created_at DESC LIMIT 8').all(cls.id);
-  const answers = q(`SELECT a.text, a.review, a.ai_verdict, s.name AS student_name, qn.text AS question_text
-    FROM answers a JOIN students s ON s.id = a.student_id JOIN questions qn ON qn.id = a.question_id
-    WHERE qn.class_id = ? ORDER BY a.created_at DESC LIMIT 30`).all(cls.id);
-  return {
-    className: cls.name, subject: cls.subject || '', grade: cls.grade || '',
-    students: students.map((s) => ({ name: s.name, points: Number(s.points || 0), answered: Number(s.answered || 0) })),
-    questions: questions.map((x) => x.text),
-    answers: answers.map((a) => ({
-      student: a.student_name, question: a.question_text, text: String(a.text || '').slice(0, 200),
-      review: a.review, aiVerdict: a.ai_verdict || '',
-    })),
-  };
-}
-
-route('POST', '/api/classes/:id/ai/summary', async (req, res) => {
-  const t = authTeacher(req, res); if (!t) return;
-  const cls = ownedClass(t.id, req.params.id); if (!cls) return fail(res, 404, 'الصف غير موجود');
-  if (!ai.enabled()) return fail(res, 503, 'الذكاء الاصطناعي غير مفعّل على هذه النسخة');
-  const snap = classSnapshot(cls);
-  if (!snap.answers.length && !snap.students.length) return fail(res, 400, 'ما فيه بيانات كافية بعد');
-  try {
-    const summary = await ai.summarizeClass(snap);
-    q('INSERT INTO ai_summaries (class_id, payload, created_at) VALUES (?, ?, ?) ON CONFLICT(class_id) DO UPDATE SET payload = excluded.payload, created_at = excluded.created_at')
-      .run(cls.id, JSON.stringify(summary), new Date().toISOString());
-    json(res, 200, { ok: true, summary });
-  } catch (e) {
-    fail(res, 502, 'تعذّر إعداد الملخص: ' + e.message);
-  }
-});
-
-route('GET', '/api/classes/:id/ai/summary', async (req, res) => {
-  const t = authTeacher(req, res); if (!t) return;
-  const cls = ownedClass(t.id, req.params.id); if (!cls) return fail(res, 404, 'الصف غير موجود');
-  const row = q('SELECT payload, created_at FROM ai_summaries WHERE class_id = ?').get(cls.id);
-  json(res, 200, { ok: true, summary: row ? JSON.parse(row.payload) : null, createdAt: row ? row.created_at : null });
 });
 
 route('GET', '/api/classes/:id/attendance.csv', async (req, res) => {

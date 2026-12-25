@@ -266,30 +266,6 @@
     return [starBtn, minusBtn, okBtn, noBtn, showBtn];
   }
 
-  function aiChip(a) {
-    var verdictAr = a.aiVerdict === 'correct' ? 'صحيحة' : a.aiVerdict === 'wrong' ? 'خطأ' : 'جزئية';
-    var badgeCls = a.aiVerdict === 'correct' ? 'correct' : a.aiVerdict === 'wrong' ? 'wrong' : 'pending';
-    return h('div', { class: 'ai-chip' },
-      h('span', { class: 'ai-badge' }, 'AI'),
-      h('b', {}, toAr(a.aiScore == null ? 0 : a.aiScore) + '/١٠٠'),
-      h('span', { class: 'badge ' + badgeCls }, verdictAr),
-      h('span', { class: 'ai-note' }, a.aiNote || ''),
-      h('span', { class: 'spacer' }),
-      h('button', { class: 'btn btn-sm ok-btn', type: 'button', onclick: function () { aiApply(a); } }, 'اعتمد التصحيح'),
-      h('button', { class: 'btn btn-sm btn-ghost', type: 'button', onclick: function () { aiDismiss(a); } }, 'تجاهل'));
-  }
-  function aiApply(a) {
-    var review = a.aiVerdict === 'wrong' ? 'wrong' : 'correct';
-    api('/api/answers/' + a.id + '/ai/apply', 'POST', { review: review, note: a.aiNote || '' })
-      .then(function () { toast('اعتُمد تصحيح الذكاء الاصطناعي'); })
-      .catch(function (e) { toast(e.message); });
-  }
-  function aiDismiss(a) {
-    api('/api/answers/' + a.id + '/ai/apply', 'POST', { dismiss: true })
-      .then(function () { toast('تم تجاهل الاقتراح'); })
-      .catch(function (e) { toast(e.message); });
-  }
-
   function renderAnswers(st) {
     var wrap = $('answers');
     var focus = captureFocus();
@@ -313,7 +289,6 @@
           a.shown ? h('span', { class: 'badge gold' }, '★ معروضة') : null,
           h('span', { class: 'ans-time' }, timeOf(a.createdAt))),
         a.text ? h('div', { class: 'ans-text', text: a.text }) : null,
-        a.aiState === 'suggested' ? aiChip(a) : null,
         a.board && a.board.length ? h('div', { class: 'answer-board', 'data-answer': a.id }, boardSvg(a.board)) : null,
         h('div', { class: 'ans-actions' }, actionButtons(a, false).concat([noteInput]))));
     });
@@ -573,7 +548,7 @@
   api('/api/ai/status').then(function (st) {
     aiOn = !!st.enabled;
     if (!aiOn) return;
-    ['aiGenBox', 'aiGradeBar', 'aiSummaryCard'].forEach(function (id) { var el = $(id); if (el) el.hidden = false; });
+    ['aiGenBox'].forEach(function (id) { var el = $(id); if (el) el.hidden = false; });
   }).catch(function () {});
 
   if ($('aiGenBtn')) $('aiGenBtn').addEventListener('click', function () {
@@ -593,35 +568,6 @@
         toast('جاهز ' + toAr(d.questions.length) + ' أسئلة — اضغط على أي سؤال لتعبئته');
       })
       .catch(function (e) { $('aiGenMsg').textContent = ''; toast(e.message); })
-      .then(function () { btn.disabled = false; });
-  });
-
-  if ($('aiGradeBtn')) $('aiGradeBtn').addEventListener('click', function () {
-    if (!currentClassId) { toast('اختر صفًا أولًا'); return; }
-    var btn = this; btn.disabled = true;
-    api('/api/classes/' + currentClassId + '/ai/grade', 'POST', { modelAnswer: $('aiModelAnswer').value.trim() })
-      .then(function (d) { toast('صُححت ' + toAr(d.graded) + ' إجابة' + (d.failed ? ' · فشل ' + toAr(d.failed) : '')); })
-      .catch(function (e) { toast(e.message); })
-      .then(function () { btn.disabled = false; });
-  });
-
-  function renderSummary(sum) {
-    var box = $('aiSummaryBox'); box.textContent = '';
-    box.append(h('p', { class: 'ai-sum' }, sum.summary || ''));
-    if (sum.strengths && sum.strengths.length) {
-      box.append(h('div', { class: 'ai-list2' }, h('b', {}, 'نقاط قوة'), h('ul', {}, sum.strengths.map(function (x) { return h('li', {}, x); }))));
-    }
-    if (sum.gaps && sum.gaps.length) {
-      box.append(h('div', { class: 'ai-list2' }, h('b', {}, 'نقاط تحتاج متابعة'), h('ul', {}, sum.gaps.map(function (x) { return h('li', {}, x); }))));
-    }
-  }
-
-  if ($('aiSumBtn')) $('aiSumBtn').addEventListener('click', function () {
-    if (!currentClassId) { toast('اختر صفًا أولًا'); return; }
-    var btn = this; btn.disabled = true; $('aiSumMsg').textContent = ' جاري التحليل…';
-    api('/api/classes/' + currentClassId + '/ai/summary', 'POST', {})
-      .then(function (d) { $('aiSumMsg').textContent = ''; renderSummary(d.summary); })
-      .catch(function (e) { $('aiSumMsg').textContent = ''; toast(e.message); })
       .then(function () { btn.disabled = false; });
   });
 

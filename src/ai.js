@@ -3,11 +3,14 @@
    والمنصة تكمل شغل عادي بدون أي خصائص ذكاء اصطناعي. */
 
 const KEY = process.env.GEMINI_API_KEY || '';
+/* مفتاح تشغيل صريح: حتى لو المفتاح موجود، ما تشتغل أي خاصية قبل AI_ENABLED=1 */
+const FLAG = process.env.AI_ENABLED === '1';
 const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 const BASE = (process.env.GEMINI_API_BASE || 'https://generativelanguage.googleapis.com/v1beta').replace(/\/+$/, '');
 const TIMEOUT_MS = Number(process.env.GEMINI_TIMEOUT_MS || 30000);
 
-function enabled() { return !!KEY; }
+function enabled() { return !!KEY && FLAG; }
+function configured() { return !!KEY; }
 function modelName() { return MODEL; }
 
 function parseJson(text) {
@@ -52,21 +55,6 @@ async function generate(prompt, { temperature = 0.3, maxTokens = 1200 } = {}) {
 const RULES = 'أنت مساعد تعليمي داخل منصة حصة عربية. اكتب بالعربية الفصحى المبسطة. ' +
   'لا تخترع معلومات خارج ما أُعطي لك. أعد JSON فقط بدون أي نص إضافي.';
 
-async function gradeAnswer({ question, modelAnswer, answer }) {
-  const prompt = RULES + '\n\n' +
-    'صحّح إجابة الطالب مقابل السؤال والإجابة النموذجية.\n' +
-    'السؤال: ' + question + '\n' +
-    (modelAnswer ? 'الإجابة النموذجية: ' + modelAnswer + '\n' : '') +
-    'إجابة الطالب: ' + answer + '\n\n' +
-    'أعد كائن JSON بالحقول: score (رقم من 0 إلى 100)، verdict (correct أو partial أو wrong)، note (ملاحظة قصيرة للطالب بالعربية، أقل من 140 حرفًا، تشير لما ينقص أو تصحح الخطأ).';
-  const out = await generate(prompt, { temperature: 0.2, maxTokens: 400 });
-  const score = Math.max(0, Math.min(100, Number(out.score)));
-  const verdict = ['correct', 'partial', 'wrong'].includes(out.verdict) ? out.verdict
-    : (score >= 70 ? 'correct' : score >= 40 ? 'partial' : 'wrong');
-  const note = String(out.note || '').slice(0, 200);
-  return { score: Number.isFinite(score) ? score : 0, verdict, note };
-}
-
 async function generateQuestions({ source, subject = '', grade = '', count = 5 }) {
   const prompt = RULES + '\n\n' +
     'اقترح ' + count + ' أسئلة قصيرة مناسبة للفصل من النص التالي.\n' +
@@ -80,19 +68,4 @@ async function generateQuestions({ source, subject = '', grade = '', count = 5 }
     .filter((x) => x.length > 3).slice(0, count);
 }
 
-async function summarizeClass(data) {
-  const prompt = RULES + '\n\n' +
-    'اكتب ملخصًا قصيرًا لحصة صف بناءً على البيانات التالية.\n' +
-    JSON.stringify(data) + '\n\n' +
-    'أعد JSON بالشكل: {"summary": "٣ إلى ٥ جمل عن مستوى الصف وما لاحظته", "strengths": ["نقطة قوة", "..."], "gaps": ["نقطة ضعف", "..."]}. ' +
-    'اجعل strengths و gaps من عنصر إلى ثلاثة عناصر، واذكر أسماء الطلاب فقط لو كانت البيانات تدعم ذلك.';
-  const out = await generate(prompt, { temperature: 0.3, maxTokens: 700 });
-  const arr = (v) => (Array.isArray(v) ? v.map((x) => String(x).trim()).filter(Boolean).slice(0, 4) : []);
-  return {
-    summary: String(out.summary || '').trim().slice(0, 900),
-    strengths: arr(out.strengths),
-    gaps: arr(out.gaps),
-  };
-}
-
-module.exports = { enabled, modelName, generate, gradeAnswer, generateQuestions, summarizeClass };
+module.exports = { enabled, configured, modelName, generate, generateQuestions };
