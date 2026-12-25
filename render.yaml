@@ -5,10 +5,10 @@ services:
     runtime: node
     plan: free
     buildCommand: npm install --omit=dev
-    startCommand: npm start
+    startCommand: node --experimental-sqlite --disable-warning=ExperimentalWarning server.js
     envVars:
       - key: NODE_VERSION
-        value: "22.12.0"
+        value: "22"
       - key: COOKIE_SECURE
         value: "1"
       - key: SESSION_SECRET
