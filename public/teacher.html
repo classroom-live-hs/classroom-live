@@ -28,10 +28,14 @@
     <button class="tool danger" id="endBtn">إنهاء الحصة</button>
   </nav>
   <span class="spacer"></span>
-  <span class="chip">رقم الحصة <b id="classCode">-----</b>
-    <button id="copyCode">نسخ</button>
-    <button id="qrBtn" disabled>QR</button>
-  </span>
+  <div class="codeblock">
+    <span class="code-label">رقم الحصة</span>
+    <b id="classCode">-----</b>
+    <span class="code-actions">
+      <button id="copyCode">نسخ</button>
+      <button id="qrBtn" disabled>QR</button>
+    </span>
+  </div>
   <span class="conn" id="conn"><span class="dot"></span><span id="connText">جارٍ الاتصال</span></span>
   <button class="tool" id="logoutBtn">خروج</button>
 </header>

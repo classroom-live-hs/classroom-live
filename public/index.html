@@ -16,14 +16,14 @@
     <span class="logo">ح</span>
     <div class="name">منصة الحصة<small>المعلم يسأل · الطلاب يجاوبون · وأنت تشوف الكل</small></div>
     <div class="links">
-      <button class="btn btn-sm btn-ghost" style="color:#d7e3f7" id="toTeacher">دخول المعلم</button>
-      <button class="btn btn-sm btn-primary" id="toSignup">حساب جديد</button>
+      <button class="btn btn-sm btn-ghost" id="toTeacher">دخول المعلم</button>
+      <button class="btn btn-sm btn-white" id="toSignup">ابدأ مجانًا</button>
     </div>
   </header>
 
   <div class="hero-body">
-    <div>
-      <h1>سؤال واحد…<br>وكل طلابك <em>يجاوبون</em> في نفس اللحظة</h1>
+    <div class="hero-copy">
+      <h1>سؤال واحد…<br>وكل طلابك <em>يجاوبون</em><br>في نفس اللحظة</h1>
       <p class="hero-sub">ابعث رقم الحصة، وطلابك يكتبون ويرسمون من أي جهاز، وتتابع سبوراتهم كلها على شاشتك.</p>
 
       <form class="join-row" id="joinForm">
@@ -48,34 +48,134 @@
       </div>
     </div>
 
-    <div>
-      <section class="hero-card" id="teacherCard">
-        <h2>دخول المعلم</h2>
-        <p class="hint">سجّل دخولك، أنشئ صف، وابدأ الأسئلة.</p>
-        <div class="tabs">
-          <button type="button" id="tabLogin" class="on">تسجيل دخول</button>
-          <button type="button" id="tabRegister">حساب جديد</button>
+    <div class="mock" aria-hidden="true">
+      <div class="mock-teacher">
+        <div class="mock-bar">
+          <span class="mock-title">شاشة المعلم</span>
+          <span class="mock-code">رقم الحصة <b>48213</b></span>
         </div>
-        <div class="alert" id="tAlert"></div>
-        <form id="teacherForm" autocomplete="on">
-          <label class="field" id="nameField" hidden><span>اسم المعلم</span>
-            <input class="input" id="tName" name="name" autocomplete="name" placeholder="مثال: أ. سارة العتيبي"></label>
-          <label class="field"><span>البريد الإلكتروني</span>
-            <input class="input" id="tEmail" name="email" type="email" autocomplete="email" placeholder="teacher@school.sa" dir="ltr"></label>
-          <label class="field"><span>كلمة المرور</span>
-            <input class="input" id="tPass" name="password" type="password" autocomplete="current-password" placeholder="٦ أحرف على الأقل" dir="ltr"></label>
-          <button class="btn btn-primary btn-block" id="tSubmit" type="submit">تسجيل الدخول</button>
-        </form>
-      </section>
+        <div class="mock-grid">
+          <div class="mock-board">
+            <div class="mock-head"><i class="mock-dot"></i><span>عبدالله</span><span class="mock-av av-c6">ع</span></div>
+            <div class="mock-paper"><svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M18 42 L34 20 L50 40 L66 24" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/></svg></div>
+          </div>
+          <div class="mock-board">
+            <div class="mock-head"><i class="mock-dot live"></i><span>نورة</span><span class="mock-av av-c9">ن</span></div>
+            <div class="mock-paper"><svg viewBox="0 0 100 60"><rect x="26" y="16" width="34" height="26" fill="none" stroke="#e11d48" stroke-width="3"/></svg></div>
+          </div>
+          <div class="mock-board on">
+            <div class="mock-head"><i class="mock-dot live"></i><span>محمد</span><span class="mock-av av-c4">م</span></div>
+            <div class="mock-paper"><svg viewBox="0 0 100 60"><path d="M30 40 L50 18 L70 40 Z" fill="none" stroke="#0e9f6e" stroke-width="3" stroke-linejoin="round"/></svg></div>
+          </div>
+          <div class="mock-board">
+            <div class="mock-head"><i class="mock-dot live"></i><span>ريم</span><span class="mock-av av-c2">ر</span></div>
+            <div class="mock-paper"><svg viewBox="0 0 100 60"><circle cx="50" cy="30" r="15" fill="none" stroke="#f59e0b" stroke-width="3"/></svg></div>
+          </div>
+          <div class="mock-board">
+            <div class="mock-head"><i class="mock-dot"></i><span>خالد</span><span class="mock-av av-c7">خ</span></div>
+            <div class="mock-paper"><svg viewBox="0 0 100 60"><path d="M24 44 Q40 14 56 34 T80 26" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/></svg></div>
+          </div>
+          <div class="mock-board">
+            <div class="mock-head"><i class="mock-dot live"></i><span>سارة</span><span class="mock-av av-c5">س</span></div>
+            <div class="mock-paper"><svg viewBox="0 0 100 60"><path d="M28 20 h44 M28 30 h34 M28 40 h40" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round"/></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mock-phone">
+        <div class="mock-phone-bar">
+          <span class="mock-mini">امسح</span>
+          <span class="mock-me">إنت</span>
+          <span class="mock-av av-c6">أ</span>
+        </div>
+        <div class="mock-phone-paper">
+          <svg viewBox="0 0 120 90">
+            <path d="M20 62 L44 26 L64 58 L86 32" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="30" y="66" width="42" height="0.1" fill="none"/>
+          </svg>
+        </div>
+        <div class="mock-dots">
+          <i style="background:#0f172a"></i><i style="background:#2563eb"></i><i style="background:#e11d48"></i><i style="background:#0e9f6e"></i><i style="background:#f59e0b"></i>
+        </div>
+      </div>
+      <div class="mock-tip">ارسم هنا بإيدك</div>
     </div>
   </div>
-
-  <div class="steps">
-    <div class="step"><b>١</b><h3>افتح حصة</h3><p>سجّل دخولك، اختر الصف، ويطلع لك رقم حصة من ٥ أرقام مع QR.</p></div>
-    <div class="step"><b>٢</b><h3>الطلاب يدخلون</h3><p>يفتحون الرابط، يكتبون رقم الحصة واسمهم، ويختارون لون صورتهم. بدون تسجيل.</p></div>
-    <div class="step"><b>٣</b><h3>اسأل وتابع</h3><p>اكتب السؤال، شوف السبورات والإجابات لحظيًا، صحّح، وأعطِ نجمة.</p></div>
-  </div>
 </div>
+
+<section class="band login-band">
+  <div class="band-in two">
+    <div class="login-copy">
+      <h2>ادخل بحسابك وافتح حصة في دقيقة</h2>
+      <p>حساب واحد للمعلم. أنشئ صف، ويطلع لك رقم حصة من ٥ أرقام مع QR جاهز للطباعة.</p>
+      <ul class="checks">
+        <li>الطلاب يدخلون بالرقم والاسم — بدون تسجيل</li>
+        <li>سبورة لكل طالب على شاشتك لحظة بلحظة</li>
+        <li>نجوم وتصحيح وسؤال مباشر أثناء الحصة</li>
+      </ul>
+    </div>
+    <section class="hero-card" id="teacherCard">
+      <h2>دخول المعلم</h2>
+      <p class="hint">سجّل دخولك، أنشئ صف، وابدأ الأسئلة.</p>
+      <div class="tabs">
+        <button type="button" id="tabLogin" class="on">تسجيل دخول</button>
+        <button type="button" id="tabRegister">حساب جديد</button>
+      </div>
+      <div class="alert" id="tAlert"></div>
+      <form id="teacherForm" autocomplete="on">
+        <label class="field" id="nameField" hidden><span>اسم المعلم</span>
+          <input class="input" id="tName" name="name" autocomplete="name" placeholder="مثال: أ. سارة العتيبي"></label>
+        <label class="field"><span>البريد الإلكتروني</span>
+          <input class="input" id="tEmail" name="email" type="email" autocomplete="email" placeholder="teacher@school.sa" dir="ltr"></label>
+        <label class="field"><span>كلمة المرور</span>
+          <input class="input" id="tPass" name="password" type="password" autocomplete="current-password" placeholder="٦ أحرف على الأقل" dir="ltr"></label>
+        <button class="btn btn-primary btn-block" id="tSubmit" type="submit">تسجيل الدخول</button>
+      </form>
+    </section>
+  </div>
+</section>
+
+<section class="band feat-band">
+  <div class="band-in">
+    <h2 class="band-title">كل اللي تحتاجه في الحصة على شاشة واحدة</h2>
+    <div class="feat-grid">
+      <article class="feat">
+        <div class="feat-ic">ح</div>
+        <h3>سبورة لكل طالب</h3>
+        <p>الطالب يكتب أو يرسم من موبايله، وأنت تشوف السبورات كلها جنب بعض في شبكة واحدة.</p>
+      </article>
+      <article class="feat">
+        <div class="feat-ic">؟</div>
+        <h3>سؤال يوصل للكل فورًا</h3>
+        <p>تكتب السؤال مرة واحدة، يظهر على كل شاشات الطلاب، وتشوف الإجابات وهي بتنزل.</p>
+      </article>
+      <article class="feat">
+        <div class="feat-ic">★</div>
+        <h3>نجوم وتصحيح</h3>
+        <p>صحّح الإجابة، اكتب ملاحظة قصيرة، وأعطِ نجمة — والنقاط تتجمّع في لوحة الترتيب.</p>
+      </article>
+      <article class="feat">
+        <div class="feat-ic">✓</div>
+        <h3>حضور ونقاط محفوظة</h3>
+        <p>كشف الحضور والدرجات يتصدّر CSV في آخر الحصة، وكل صف له سجلّه الخاص.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band steps-band">
+  <div class="band-in">
+    <h2 class="band-title">إزاي تبدأ؟ ٣ خطوات</h2>
+    <div class="steps3">
+      <div class="step3"><b>١</b><h3>افتح حصة</h3><p>سجّل دخولك، اختر الصف، ويطلع لك رقم حصة من ٥ أرقام مع QR.</p></div>
+      <div class="step3"><b>٢</b><h3>الطلاب يدخلون</h3><p>يفتحون الرابط، يكتبون رقم الحصة واسمهم، ويختارون لون صورتهم. بدون تسجيل.</p></div>
+      <div class="step3"><b>٣</b><h3>اسأل وتابع</h3><p>اكتب السؤال، شوف السبورات والإجابات لحظيًا، صحّح، وأعطِ نجمة.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">منصة الحصة · صُنعت للمعلم العربي</footer>
+
 <script>
 (function () {
   var mode = 'login';

@@ -71,16 +71,24 @@ a{color:var(--navy-2);text-decoration:none}
 textarea.input{resize:vertical;min-height:92px;line-height:1.7}
 
 /* ---------- الدخول: هيرو داكن ---------- */
-.hero{background:radial-gradient(1100px 500px at 80% -10%, #1c3f7d 0%, var(--navy) 45%, #071734 100%);color:#fff;padding:18px 16px 40px;min-height:100vh;display:flex;flex-direction:column}
+.hero{position:relative;overflow:hidden;color:#fff;padding:18px 16px 70px;min-height:640px;display:flex;flex-direction:column;
+  background-color:#0a1240;
+  background-image:
+    radial-gradient(900px 420px at 12% -8%, rgba(37,99,235,.55) 0%, rgba(10,18,64,0) 62%),
+    radial-gradient(700px 380px at 92% 8%, rgba(28,63,125,.75) 0%, rgba(10,18,64,0) 70%),
+    linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size:auto,auto,34px 34px,34px 34px}
 .hero-top{display:flex;align-items:center;gap:12px;max-width:1180px;margin:0 auto 26px}
 .logo{width:44px;height:44px;border-radius:14px;background:var(--yellow);color:#3b2a00;display:grid;place-items:center;font-size:22px;font-weight:800;flex:none}
 .hero-top .name{font-size:20px;font-weight:800}
 .hero-top .name small{display:block;font-size:11px;font-weight:600;color:#9db4dd}
 .hero-top .links{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
-.hero-body{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:start}
-.hero h1{font-size:clamp(28px,3.4vw,44px);line-height:1.25;letter-spacing:-.5px}
-.hero h1 em{font-style:normal;color:var(--yellow)}
-.hero-sub{color:#c8d7f0;font-size:16px;margin-top:12px;max-width:34ch}
+.hero-body{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.02fr .98fr;gap:40px;align-items:center;width:100%}
+.hero h1{font-size:clamp(30px,3.7vw,52px);line-height:1.16;letter-spacing:-1px;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--yellow);position:relative;display:inline-block}
+.hero h1 em::after{content:"";position:absolute;inset-inline:2px;bottom:.04em;height:8px;border-radius:6px;background:var(--yellow);opacity:.35}
+.hero-sub{color:#c8d7f0;font-size:20px;line-height:1.65;margin-top:16px;max-width:38ch}
 .join-row{display:flex;gap:10px;align-items:stretch;margin-top:22px;max-width:430px}
 .join-row .input{background:#fff;border:0;font-size:20px;font-weight:800;letter-spacing:.3em;text-align:center;padding:14px}
 .join-row .btn{background:var(--yellow);color:#3b2a00;border:0;font-size:16px;padding:0 26px}
@@ -301,3 +309,94 @@ textarea.input{resize:vertical;min-height:92px;line-height:1.7}
 .step h3{font-size:15px;margin-bottom:4px}
 .step p{font-size:13px;color:#c8d7f0}
 @media (max-width:820px){.steps{grid-template-columns:1fr}}
+
+/* ================= هوية الصفحة الأولى (نسخة ٢) ================= */
+.btn-white{background:#fff;color:var(--navy);border-color:#fff;border-radius:12px;font-size:15px;font-weight:800;padding:10px 16px}
+.btn-white:hover{background:#eef3fb;border-color:#eef3fb}
+.hero-top{max-width:1180px;margin:0 auto 34px;width:100%}
+.hero-top .links .btn{font-size:15px;padding:10px 16px}
+.hero-copy{min-width:0}
+.join-row .btn{border-radius:12px}
+
+/* موك أب المنتج داخل الهيرو */
+.mock{position:relative;min-height:420px;display:flex;align-items:center;justify-content:center}
+.mock-teacher{width:100%;max-width:500px;margin-inline-start:auto;background:#fff;border-radius:18px;padding:0 0 12px;overflow:hidden;
+  box-shadow:0 40px 80px -40px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.08)}
+.mock-bar{display:flex;align-items:center;gap:10px;background:#12275a;color:#fff;padding:9px 14px;font-size:12px;font-weight:800}
+.mock-bar .mock-title{color:#dbe6fb}
+.mock-bar .mock-code{margin-inline-start:auto;background:rgba(255,255,255,.12);border-radius:999px;padding:3px 10px;font-weight:700;color:#cfe0ff}
+.mock-bar .mock-code b{color:var(--yellow);letter-spacing:.12em}
+.mock-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;background:#eef3fb}
+.mock-board{background:#fff;border:1px solid #dbe4f0;border-radius:10px;overflow:hidden}
+.mock-board.on{border-color:#7fb4ff;box-shadow:0 0 0 2px rgba(37,99,235,.25)}
+.mock-head{display:flex;align-items:center;gap:5px;padding:5px 7px;border-bottom:1px solid #eef3fb;font-size:9.5px;font-weight:800;color:#1e293b}
+.mock-head span:nth-child(2){flex:1;text-align:center;overflow:hidden;white-space:nowrap}
+.mock-dot{width:6px;height:6px;border-radius:50%;background:#cbd5e1;flex:none}
+.mock-dot.live{background:#2ee08a;box-shadow:0 0 0 2px rgba(46,224,138,.25)}
+.mock-av{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:8px;font-weight:800;flex:none}
+.mock-paper{height:62px;background:repeating-linear-gradient(#fff 0 13px,#eef3fb 13px 14px);display:grid;place-items:center}
+.mock-paper svg{width:86%;height:80%}
+.mock-phone{position:absolute;left:-10px;bottom:-8px;width:158px;background:#12275a;border-radius:22px;padding:10px 10px 12px;
+  box-shadow:0 30px 60px -24px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.12)}
+.mock-phone-bar{display:flex;align-items:center;gap:6px;color:#fff;font-size:10px;font-weight:800;margin-bottom:8px}
+.mock-phone-bar .mock-mini{background:rgba(255,255,255,.18);border-radius:8px;padding:2px 7px;font-size:9px}
+.mock-phone-bar .mock-me{flex:1}
+.mock-phone-paper{background:#fff;border-radius:12px;height:118px;display:grid;place-items:center;background-image:repeating-linear-gradient(#fff 0 15px,#f1f5fb 15px 16px)}
+.mock-phone-paper svg{width:88%;height:86%}
+.mock-dots{display:flex;justify-content:space-between;margin-top:9px;padding:0 6px}
+.mock-dots i{width:15px;height:15px;border-radius:50%;display:block;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.mock-tip{position:absolute;left:96px;bottom:168px;background:var(--yellow);color:#3b2a00;font-size:12px;font-weight:800;
+  padding:7px 13px;border-radius:10px;box-shadow:0 14px 26px -14px rgba(0,0,0,.8);transform:rotate(-3deg)}
+@media (max-width:1050px){.mock{min-height:0;margin-top:26px}.mock-phone{position:relative;inset:auto;margin:12px auto 0}.mock-tip{position:relative;inset:auto;display:inline-block;margin-top:10px;transform:none}}
+
+/* أقسام فاتحة */
+.band{padding:64px 16px;background:#fff}
+.band-in{max-width:1180px;margin:0 auto;width:100%}
+.band-in.two{display:grid;grid-template-columns:1fr 430px;gap:48px;align-items:center}
+.band-title{font-size:clamp(26px,3.2vw,44px);line-height:1.25;color:#0f1a4a;letter-spacing:-.8px;margin-bottom:30px;text-align:center}
+.login-band{background:#fff}
+.login-copy h2{font-size:clamp(24px,2.8vw,38px);line-height:1.3;color:#0f1a4a;letter-spacing:-.6px}
+.login-copy p{font-size:18px;color:#475569;margin-top:12px;max-width:44ch;line-height:1.7}
+.checks{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.checks li{position:relative;padding-inline-start:30px;font-weight:700;color:#1e293b;font-size:16px}
+.checks li::before{content:"✓";position:absolute;inset-inline-start:0;top:-1px;width:20px;height:20px;border-radius:50%;background:var(--green-soft);color:#067647;
+  display:grid;place-items:center;font-size:12px;font-weight:800}
+.login-band .hero-card{box-shadow:0 30px 60px -34px rgba(10,18,64,.55);border:1px solid var(--line)}
+.feat-band{background:var(--paper)}
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.feat-ic{width:42px;height:42px;border-radius:13px;background:#fff6df;color:#8a5b00;display:grid;place-items:center;font-weight:800;font-size:18px;margin-bottom:12px}
+.feat h3{font-size:18px;margin-bottom:6px;color:#0f1a4a}
+.feat p{font-size:14.5px;color:#475569;line-height:1.75}
+.steps-band{background:#fff}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step3{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px}
+.step3 b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--yellow);color:#3b2a00;font-size:16px;margin-bottom:10px}
+.step3 h3{font-size:18px;margin-bottom:6px;color:#0f1a4a}
+.step3 p{font-size:14.5px;color:#475569;line-height:1.75}
+.foot{background:var(--navy);color:#9db4dd;text-align:center;padding:26px 16px;font-size:13px;font-weight:700}
+@media (max-width:1050px){.band-in.two{grid-template-columns:1fr;gap:28px}.feat-grid{grid-template-columns:repeat(2,1fr)}.steps3{grid-template-columns:1fr}}
+@media (max-width:600px){.feat-grid{grid-template-columns:1fr}.band{padding:44px 14px}.hero{padding-bottom:46px}}
+
+/* ================= لوحة المعلم: رقم الحصة ================= */
+.codeblock{display:grid;grid-template-columns:auto auto;grid-template-areas:"label actions" "code actions";align-items:center;gap:0 10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:5px 10px 5px 8px}
+.codeblock .code-label{grid-area:label;font-size:10.5px;font-weight:700;color:#a9c0e2;line-height:1.2}
+.codeblock b{grid-area:code;font-size:21px;letter-spacing:.16em;color:var(--yellow);line-height:1.1;font-variant-numeric:tabular-nums}
+.codeblock .code-actions{grid-area:actions;display:flex;gap:4px}
+.codeblock .code-actions button{background:rgba(255,255,255,.14);color:#e6eefc;border-radius:9px;padding:5px 9px;font-size:12px;font-weight:800}
+.codeblock .code-actions button:hover{background:rgba(255,255,255,.24)}
+.codeblock .code-actions button[disabled]{opacity:.45}
+
+/* كروت الطلاب: شكل ورقة مسطّرة */
+.bcard header{background:#fbfdff}
+.bcard header .nm{flex:1;text-align:center}
+.bcard header .pts{order:5;margin-inline-start:0}
+.bcanvas{height:158px;background-image:repeating-linear-gradient(#fff 0 20px,#eff4fb 20px 21px)}
+.bcard.has .bcanvas{background-image:repeating-linear-gradient(#fff 0 20px,#eaf4ee 20px 21px)}
+
+/* ================= شاشة الطالب: شريط الأدوات تحت السبورة ================= */
+.pad-bottom{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:#f8fbff}
+.pad-bottom .swatch{width:34px;height:34px}
+.pad-bottom .sep{width:1px;height:24px;background:var(--line);margin:0 2px}
+.pad-wrap{background-image:repeating-linear-gradient(#fff 0 26px,#f1f5fb 26px 27px)}
+#pad{background:transparent}

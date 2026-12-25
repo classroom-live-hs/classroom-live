@@ -41,7 +41,11 @@
 
   <section class="card pad" id="padCard">
     <div class="sec-title">سبورتي <span class="count">اكتب أو ارسم بإيدك</span></div>
-    <div class="pad-tools">
+    <div class="pad-wrap">
+      <canvas id="pad"></canvas>
+      <div class="pad-lock" id="padLock" hidden><span>✋ المعلم أوقف الكتابة</span></div>
+    </div>
+    <div class="pad-tools pad-bottom">
       <button class="swatch" data-color="#0f172a" style="background:#0f172a"></button>
       <button class="swatch" data-color="#2563eb" style="background:#2563eb"></button>
       <button class="swatch" data-color="#e11d48" style="background:#e11d48"></button>
@@ -53,10 +57,6 @@
       <button class="btn btn-sm btn-ghost" id="clearBtn">امسح الكل</button>
       <span class="spacer"></span>
       <span class="tiny muted" id="padStatus"></span>
-    </div>
-    <div class="pad-wrap">
-      <canvas id="pad"></canvas>
-      <div class="pad-lock" id="padLock" hidden><span>✋ المعلم أوقف الكتابة</span></div>
     </div>
     <input class="input" id="padNote" placeholder="تعليق قصير على إجابتك (اختياري)" style="margin-top:10px">
     <div class="row" style="margin-top:10px">
