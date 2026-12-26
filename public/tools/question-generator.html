@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولّد الأسئلة — منصة الحصة</title>
+<style>
+  :root{
+    --navy:#0a1240; --navy2:#12275a; --paper:#eef3fb; --card:#fff; --ink:#0b1b33; --muted:#64748b;
+    --line:#dbe4f0; --yellow:#ffd55c; --green:#0e9f6e; --red:#e5484d; --blue:#2563eb; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Cairo","Tajawal","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;font-size:15px;line-height:1.6}
+  header{background:var(--navy);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{width:38px;height:38px;border-radius:12px;background:var(--yellow);color:#3b2a00;display:grid;place-items:center;font-weight:800;font-size:19px}
+  .title{font-weight:800;font-size:17px}
+  .title small{display:block;font-size:11px;color:#9db4dd;font-weight:600}
+  .badge{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800}
+  .badge i{width:8px;height:8px;border-radius:50%;background:#2ee08a;display:block}
+  main{max-width:1280px;margin:0 auto;padding:18px;display:grid;grid-template-columns:400px minmax(0,1fr);gap:18px;align-items:start}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 2px 4px rgba(10,18,64,.05),0 12px 28px -22px rgba(10,18,64,.5)}
+  .pad{padding:16px}
+  h2{font-size:16px;margin:0 0 10px}
+  .hint{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+  textarea,input,select{font-family:inherit;font-size:14px;color:inherit}
+  textarea{width:100%;min-height:190px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#f8fbff;line-height:1.8}
+  textarea:focus,input:focus,select:focus{outline:none;border-color:#7fb4ff;background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+  .counts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+  .counts label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;background:#f8fbff;border:1px solid var(--line);border-radius:11px;padding:8px 10px}
+  .counts input{width:52px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;text-align:center;font-weight:800;background:#fff}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:#fff;
+    border-radius:12px;padding:9px 15px;font-weight:800;font-size:14px;cursor:pointer;transition:.15s}
+  .btn:hover{background:#f4f7fd}
+  .btn-primary{background:var(--yellow);border-color:var(--yellow);color:#3b2a00;box-shadow:0 10px 20px -14px rgba(255,201,60,.9)}
+  .btn-primary:hover{background:#ffc93c;border-color:#ffc93c}
+  .btn-dark{background:var(--navy);border-color:var(--navy);color:#fff}
+  .btn-dark:hover{background:var(--navy2)}
+  .btn-sm{padding:5px 10px;border-radius:9px;font-size:12.5px}
+  .btn-ghost{background:transparent}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .spacer{flex:1}
+  .muted{color:var(--muted)}
+  .tiny{font-size:12px}
+  .list{display:flex;flex-direction:column;gap:12px}
+  .q{border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px 14px}
+  .q-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+  .tag{font-size:11px;font-weight:800;border-radius:8px;padding:2px 8px;background:#e8efff;color:#1d4ed8}
+  .tag.tf{background:#fff6df;color:#8a5b00}
+  .tag.order{background:#e6f8f0;color:#067647}
+  .tag.match{background:#f3e8ff;color:#7e22ce}
+  .num{width:22px;height:22px;border-radius:8px;background:#eef3fb;color:#334155;display:grid;place-items:center;font-size:11px;font-weight:800}
+  .q input.txt{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#f8fbff;font-weight:700}
+  .q .ans{color:#067647;font-weight:800;font-size:13px}
+  .opts{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+  .opts .opt{display:flex;align-items:center;gap:8px;background:#f8fbff;border:1px solid var(--line);border-radius:10px;padding:6px 9px}
+  .opts .opt input{flex:1;border:0;background:transparent;font-weight:700}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+  .pair input{border:1px solid var(--line);border-radius:10px;padding:7px 9px;background:#f8fbff;font-size:13px}
+  .empty{border:1px dashed var(--line);border-radius:14px;padding:26px;text-align:center;color:var(--muted);background:#f8fbff}
+  .footbar{position:sticky;bottom:0;background:rgba(238,243,251,.96);border-top:1px solid var(--line);padding:10px 18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .note{font-size:12px;color:var(--muted)}
+  .toast{position:fixed;inset-inline:0;bottom:70px;margin:auto;width:max-content;max-width:90vw;background:var(--navy);color:#fff;
+    padding:9px 16px;border-radius:11px;font-size:13px;font-weight:700;opacity:0;transform:translateY(8px);transition:.18s;pointer-events:none}
+  .toast.show{opacity:1;transform:none}
+  @media (max-width:1000px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">ح</span>
+  <div class="title">مولّد الأسئلة<small>من نص الدرس — بدون إنترنت وبدون أي مزوّد ذكاء اصطناعي</small></div>
+  <span class="badge"><i></i> يعمل داخل المتصفح فقط</span>
+</header>
+
+<main>
+  <section class="card pad">
+    <h2>١) نص الدرس</h2>
+    <p class="hint">الصق فقرة من الدرس. التوليد بقواعد نصية داخل المتصفح — ما يطلع أي شيء من جهازك.</p>
+    <textarea id="source" placeholder="مثال: الخلية هي وحدة بناء الكائن الحي. يحيط بالخلية غشاء بلازمي يتحكم في دخول المواد وخروجها. تحتوي الخلية على نواة تحمل المادة الوراثية، وفي السيتوبلازم تحدث معظم تفاعلات الخلية."></textarea>
+    <div class="row" style="margin-top:8px">
+      <button class="btn btn-sm btn-ghost" id="sampleBtn" type="button">نص تجربة</button>
+      <button class="btn btn-sm btn-ghost" id="clearBtn" type="button">تفريغ</button>
+    </div>
+
+    <h2 style="margin-top:16px">٢) كم سؤال تبي؟</h2>
+    <div class="counts">
+      <label>فراغات <input id="cBlank" type="number" min="0" max="12" value="4"></label>
+      <label>صح / خطأ <input id="cTf" type="number" min="0" max="12" value="4"></label>
+      <label>ترتيب <input id="cOrder" type="number" min="0" max="12" value="2"></label>
+      <label>مطابقة <input id="cMatch" type="number" min="0" max="12" value="1"></label>
+    </div>
+
+    <button class="btn btn-primary" id="genBtn" type="button" style="width:100%">ولّد الأسئلة</button>
+    <p class="note" id="genNote" style="margin-top:10px"></p>
+  </section>
+
+  <section>
+    <div class="row" style="margin-bottom:10px">
+      <h2 style="margin:0">الأسئلة <span class="tiny muted" id="qCount"></span></h2>
+      <span class="spacer"></span>
+      <button class="btn btn-sm" id="jsonBtn" type="button">نسخ JSON</button>
+      <button class="btn btn-sm" id="dlBtn" type="button">تنزيل ملف</button>
+    </div>
+    <div class="list" id="list"><div class="empty">ما فيه أسئلة بعد — الصق النص واضغط «ولّد الأسئلة».</div></div>
+  </section>
+</main>
+
+<div class="footbar">
+  <label class="row" id="sendWrap" hidden style="gap:6px">
+    <span class="tiny muted">أرسل للصف:</span>
+    <select id="classSel" class="btn btn-sm" style="padding:5px 10px"></select>
+    <button class="btn btn-sm btn-dark" id="sendBtn" type="button">أرسل السؤال المحدد</button>
+  </label>
+  <span class="note" id="sendNote">لما تفتح الصفحة من داخل المنصة (وأنت مسجّل) يظهر زر الإرسال للصف.</span>
+  <span class="spacer"></span>
+  <span class="note">التوليد محلي ١٠٠٪ — لا مفاتيح ولا اتصال.</span>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { questions: [], selected: null };
+
+  /* ---------- أدوات نص عربية ---------- */
+  var STOP_RAW = ('من في على إلى عن أن إن ان هذا هذه ذلك تلك التي الذي الذين مع كل بعض ما لا لم لن هو هي هم كان كانت يكون تكون بين عند بعد قبل حيث كما أو ثم قد ولا وما وهو وهي إذا حتى لكن لأن بها به له لها فيه فيها منها منه أيضا كذلك غير سوف الآن عندما أي اي عليه عليها إليه الي اليه كانوا حين منذ خلال ضمن دون بدون عبر حول ضد نحو أنه أنها إنه انه كي لكي اذ اذا فإن فان وقد وكان قوله').split(/\s+/).filter(Boolean);
+  var STOP = new Set();
+
+  function stripTashkeel(s) { return s.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, ''); }
+  function norm(w) {
+    return stripTashkeel(w)
+      .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ة/g, 'ه')
+      .toLowerCase();
+  }
+  STOP_RAW.forEach(function (w) { STOP.add(norm(w.replace(/[،.]+$/, ''))); });
+
+  function words(text) { return (text.match(/[\u0621-\u064A\u0660-\u0669A-Za-z0-9]+/g) || []); }
+  function sentences(text) {
+    return text.split(/[.!؟?؛\n\r]+/).map(function (s) { return s.replace(/\s+/g, ' ').trim(); })
+      .filter(function (s) { return s.length >= 25 && s.length <= 240 && words(s).length >= 5; });
+  }
+  function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+  function keyTerms(text) {
+    var freq = new Map(), display = new Map();
+    words(text).forEach(function (w) {
+      var n = norm(w);
+      if (n.length < 3 || STOP.has(n) || /^[0-9]+$/.test(n)) return;
+      freq.set(n, (freq.get(n) || 0) + 1);
+      if (!display.has(n)) display.set(n, stripTashkeel(w));
+    });
+    return Array.from(freq.entries())
+      .map(function (e) { return { term: display.get(e[0]), norm: e[0], n: e[1], score: e[1] * (e[0].length >= 5 ? 1.35 : 1) }; })
+      .sort(function (a, b) { return b.score - a.score; });
+  }
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+
+  /* ---------- المولّدات ---------- */
+  function makeBlanks(sents, terms, count) {
+    var out = [], used = new Set();
+    for (var i = 0; i < terms.length && out.length < count; i++) {
+      var t = terms[i];
+      for (var j = 0; j < sents.length; j++) {
+        if (used.has(j)) continue;
+        var s = sents[j];
+        var re = new RegExp('(^|[^\\u0621-\\u064A])(' + escapeRe(t.term) + ')(?![\\u0621-\\u064A])');
+        if (!re.test(s)) continue;
+        if (s.indexOf(t.term) <= 0) continue; // ما نبدأ الجملة بفراغ
+        used.add(j);
+        var prompt = s.replace(re, function (m, pre) { return pre + '______'; });
+        out.push({ type: 'blank', prompt: prompt, answer: t.term });
+        break;
+      }
+    }
+    return out;
+  }
+
+  function makeTrueFalse(sents, terms, count) {
+    var out = [], used = new Set();
+    var wantTrue = Math.ceil(count / 2);
+    var made = 0;
+    // صحيح
+    for (var j = 0; j < sents.length && made < wantTrue; j++) {
+      if (used.has(j)) continue;
+      used.add(j);
+      out.push({ type: 'tf', prompt: sents[j], answer: true });
+      made++;
+    }
+    // خطأ: استبدال مصطلح بمصطلح آخر من الدرس
+    var alt = terms.slice(0, 12);
+    for (var k = 0; k < sents.length && out.length < count; k++) {
+      if (used.has(k)) continue;
+      var s = sents[k], swapped = null;
+      for (var a = 0; a < alt.length && !swapped; a++) {
+        var t = alt[a];
+        var re = new RegExp('(^|[^\\u0621-\\u064A])(' + escapeRe(t.term) + ')(?![\\u0621-\\u064A])');
+        if (!re.test(s)) continue;
+        var other = alt.filter(function (x) {
+          return norm(x.term) !== norm(t.term) &&
+            !new RegExp('(^|[^\\u0621-\\u064A])' + escapeRe(x.term) + '(?![\\u0621-\\u064A])').test(s);
+        })[0];
+        if (!other) continue;
+        swapped = s.replace(re, function (m, pre) { return pre + other.term; });
+      }
+      if (!swapped) continue;
+      used.add(k);
+      out.push({ type: 'tf', prompt: swapped, answer: false });
+    }
+    return out;
+  }
+
+  function makeOrder(sents, count) {
+    var out = [];
+    for (var j = 0; j < sents.length && out.length < count; j++) {
+      var s = sents[j];
+      // ١) تقسيم على الفاصلة أو واو العطف
+      var parts = s.split(/\s*[،,]\s*|(?:\s+|^)و(?=\S)/).map(function (x) { return x.trim(); })
+        .filter(function (x) { return words(x).length >= 2; });
+      var byClauses = parts.length >= 3;
+      // ٢) لو ما فيه أجزاء كافية، نقسّم الجملة إلى مجموعات كلمات
+      if (!byClauses) {
+        var w = words(s);
+        if (w.length < 7) continue;
+        var groups = 3;
+        var size = Math.ceil(w.length / groups);
+        parts = [];
+        for (var i = 0; i < w.length; i += size) parts.push(w.slice(i, i + size).join(' '));
+        if (parts.length < 3) continue;
+      }
+      parts = parts.slice(0, 5);
+      out.push({
+        type: 'order',
+        prompt: byClauses ? 'رتّب الأجزاء لتكوين جملة صحيحة من الدرس.' : 'رتّب الكلمات لتكوين جملة صحيحة من الدرس.',
+        items: shuffle(parts), answer: parts.slice(),
+      });
+    }
+    return out;
+  }
+
+  function makeMatch(sents, terms, count) {
+    var out = [];
+    for (var m = 0; m < count; m++) {
+      var pairs = [], usedTerms = new Set();
+      for (var i = 0; i < terms.length && pairs.length < 4; i++) {
+        var t = terms[i];
+        if (usedTerms.has(norm(t.term))) continue;
+        var def = null;
+        for (var j = 0; j < sents.length; j++) {
+          var reT = new RegExp('(^|[^\\u0621-\\u064A])' + escapeRe(t.term) + '(?![\\u0621-\\u064A])');
+          if (!reT.test(sents[j])) continue;
+          var cleaned = sents[j].replace(reT, function (m, pre) { return pre + '…'; }).replace(/\s+/g, ' ').trim();
+          if (words(cleaned).length >= 5) { def = cleaned; break; }
+        }
+        if (!def) continue;
+        var tokens = def.split(/\s+/);
+        var short = tokens.slice(0, 11).join(' ') + (tokens.length > 11 ? '…' : '');
+        pairs.push({ left: t.term, right: short });
+        usedTerms.add(norm(t.term));
+      }
+      if (pairs.length >= 3) out.push({ type: 'match', prompt: 'طابق بين المصطلح والتعريف المناسب من الدرس.', pairs: pairs });
+      else break;
+    }
+    return out;
+  }
+
+  function generate() {
+    var text = $('source').value.trim();
+    if (text.length < 40) { toast('الصق نص درس أطول (٤٠ حرفًا على الأقل)'); return; }
+    var sents = sentences(text);
+    if (sents.length < 2) { toast('النص قصير — يحتاج جملتين على الأقل'); return; }
+    var terms = keyTerms(text);
+    var want = {
+      blank: Math.max(0, Math.min(12, Number($('cBlank').value) || 0)),
+      tf: Math.max(0, Math.min(12, Number($('cTf').value) || 0)),
+      order: Math.max(0, Math.min(12, Number($('cOrder').value) || 0)),
+      match: Math.max(0, Math.min(12, Number($('cMatch').value) || 0)),
+    };
+    var qs = []
+      .concat(makeBlanks(sents, terms, want.blank))
+      .concat(makeTrueFalse(sents, terms, want.tf))
+      .concat(makeOrder(sents, want.order))
+      .concat(makeMatch(sents, terms, want.match));
+    qs.forEach(function (q, i) { q.id = 'q' + (i + 1); });
+    state.questions = qs;
+    state.selected = qs.length ? qs[0].id : null;
+    var missing = [];
+    if (want.blank && !qs.some(function (q) { return q.type === 'blank'; })) missing.push('فراغات');
+    if (want.tf && !qs.some(function (q) { return q.type === 'tf'; })) missing.push('صح/خطأ');
+    if (want.order && !qs.some(function (q) { return q.type === 'order'; })) missing.push('ترتيب');
+    if (want.match && !qs.some(function (q) { return q.type === 'match'; })) missing.push('مطابقة');
+    $('genNote').textContent = qs.length
+      ? 'ولّدنا ' + qs.length + ' سؤالًا.' + (missing.length ? ' ما قدرنا نولّد: ' + missing.join('، ') + ' (النص ما فيه جمل مناسبة).' : '')
+      : 'ما قدرنا نولّد أسئلة من هذا النص — جرّب فقرة أطول فيها جمل كاملة.';
+    render();
+  }
+
+  /* ---------- العرض ---------- */
+  var TYPE_LABEL = { blank: 'فراغ', tf: 'صح / خطأ', order: 'ترتيب', match: 'مطابقة' };
+
+  function el(tag, props) {
+    var node = document.createElement(tag);
+    if (props) Object.keys(props).forEach(function (k) {
+      if (k === 'class') node.className = props[k];
+      else if (k === 'text') node.textContent = props[k];
+      else if (k.slice(0, 2) === 'on') node.addEventListener(k.slice(2).toLowerCase(), props[k]);
+      else if (k === 'value') node.value = props[k];
+      else node.setAttribute(k, props[k]);
+    });
+    for (var i = 2; i < arguments.length; i++) {
+      var kid = arguments[i];
+      if (kid == null) continue;
+      node.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+    }
+    return node;
+  }
+
+  function render() {
+    var list = $('list');
+    list.textContent = '';
+    $('qCount').textContent = state.questions.length ? '(' + state.questions.length + ')' : '';
+    if (!state.questions.length) {
+      list.append(el('div', { class: 'empty' }, 'ما فيه أسئلة بعد — الصق النص واضغط «ولّد الأسئلة».'));
+      return;
+    }
+    state.questions.forEach(function (q, idx) {
+      var card = el('article', { class: 'q', 'data-id': q.id });
+      if (state.selected === q.id) card.style.borderColor = '#7fb4ff';
+
+      var head = el('div', { class: 'q-head' },
+        el('span', { class: 'num' }, String(idx + 1)),
+        el('span', { class: 'tag ' + q.type }, TYPE_LABEL[q.type] || q.type),
+        el('span', { class: 'spacer' }),
+        el('button', { class: 'btn btn-sm btn-ghost', type: 'button', onclick: function () { select(q.id); } }, state.selected === q.id ? '✓ محدد للإرسال' : 'حدّد للإرسال'),
+        el('button', { class: 'btn btn-sm btn-ghost', type: 'button', title: 'أعلى', onclick: function () { move(idx, -1); } }, '↑'),
+        el('button', { class: 'btn btn-sm btn-ghost', type: 'button', title: 'أسفل', onclick: function () { move(idx, 1); } }, '↓'),
+        el('button', { class: 'btn btn-sm btn-ghost', type: 'button', title: 'حذف', onclick: function () { remove(idx); } }, 'حذف'));
+      card.append(head);
+
+      if (q.type === 'blank') {
+        card.append(el('input', {
+          class: 'txt', value: q.prompt, oninput: function (e) { q.prompt = e.target.value; },
+        }));
+        card.append(el('div', { class: 'row', style: 'margin-top:8px' },
+          el('span', { class: 'ans' }, 'الإجابة: '),
+          el('input', { class: 'txt', style: 'max-width:220px', value: q.answer, oninput: function (e) { q.answer = e.target.value; } })));
+      }
+
+      if (q.type === 'tf') {
+        card.append(el('input', { class: 'txt', value: q.prompt, oninput: function (e) { q.prompt = e.target.value; } }));
+        var tfBox = el('div', { class: 'row', style: 'margin-top:8px' });
+        [['صحيح', true], ['خطأ', false]].forEach(function (opt) {
+          var b = el('button', {
+            class: 'btn btn-sm' + (q.answer === opt[1] ? ' btn-dark' : ''), type: 'button',
+            onclick: function () { q.answer = opt[1]; render(); },
+          }, opt[0]);
+          tfBox.append(b);
+        });
+        tfBox.append(el('span', { class: 'tiny muted' }, 'الإجابة الصحيحة'));
+        card.append(tfBox);
+      }
+
+      if (q.type === 'order') {
+        card.append(el('input', { class: 'txt', value: q.prompt, oninput: function (e) { q.prompt = e.target.value; } }));
+        var opts = el('div', { class: 'opts' });
+        q.answer.forEach(function (item, i2) {
+          opts.append(el('div', { class: 'opt' },
+            el('span', { class: 'num' }, String(i2 + 1)),
+            el('input', { value: item, oninput: function (e) { q.answer[i2] = e.target.value; } })));
+        });
+        card.append(opts);
+        card.append(el('div', { class: 'row', style: 'margin-top:8px' },
+          el('button', { class: 'btn btn-sm', type: 'button', onclick: function () { q.items = shuffle(q.answer); render(); } }, 'خلط العرض للطالب'),
+          el('span', { class: 'tiny muted' }, 'العرض الحالي: ' + (q.items || []).join(' / '))));
+      }
+
+      if (q.type === 'match') {
+        card.append(el('input', { class: 'txt', value: q.prompt, oninput: function (e) { q.prompt = e.target.value; } }));
+        var pairBox = el('div', { class: 'opts' });
+        q.pairs.forEach(function (p, i2) {
+          pairBox.append(el('div', { class: 'pair' },
+            el('input', { value: p.left, oninput: function (e) { p.left = e.target.value; }, placeholder: 'المصطلح' }),
+            el('input', { value: p.right, oninput: function (e) { p.right = e.target.value; }, placeholder: 'التعريف' })));
+        });
+        card.append(pairBox);
+        card.append(el('div', { class: 'row', style: 'margin-top:8px' },
+          el('button', {
+            class: 'btn btn-sm', type: 'button', onclick: function () {
+              q.pairs.push({ left: '', right: '' }); render();
+            },
+          }, '+ زوج')));
+      }
+
+      list.append(card);
+    });
+  }
+
+  function select(id) { state.selected = id; render(); }
+  function remove(idx) {
+    var gone = state.questions.splice(idx, 1)[0];
+    if (state.selected === gone.id) state.selected = state.questions[0] ? state.questions[0].id : null;
+    render();
+  }
+  function move(idx, dir) {
+    var to = idx + dir;
+    if (to < 0 || to >= state.questions.length) return;
+    var t = state.questions[idx]; state.questions[idx] = state.questions[to]; state.questions[to] = t;
+    render();
+  }
+
+  /* ---------- الإرسال / التصدير ---------- */
+  function questionToText(q) {
+    if (q.type === 'blank') return q.prompt + '\n(أكمل الفراغ)';
+    if (q.type === 'tf') return q.prompt + '\n(صح أم خطأ؟)';
+    if (q.type === 'order') return q.prompt + '\n' + (q.items || q.answer).map(function (x, i) { return (i + 1) + ') ' + x; }).join('\n');
+    if (q.type === 'match') return q.prompt + '\n' + q.pairs.map(function (p) { return p.left + ' — ' + p.right; }).join('\n');
+    return q.prompt || '';
+  }
+
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+
+  var classes = [];
+  function initSend() {
+    if (location.protocol === 'file:') return;
+    fetch('/api/teacher/me', { credentials: 'same-origin' }).then(function (r) {
+      if (!r.ok) throw new Error('no session');
+      return r.json();
+    }).then(function (d) {
+      classes = d.classes || [];
+      if (!classes.length) return;
+      var sel = $('classSel');
+      classes.forEach(function (c) { sel.append(el('option', { value: c.id }, c.name + ' · ' + c.code)); });
+      $('sendWrap').hidden = false;
+      $('sendNote').hidden = true;
+    }).catch(function () {});
+  }
+
+  $('sendBtn') && $('sendBtn').addEventListener('click', function () {
+    var q = state.questions.filter(function (x) { return x.id === state.selected; })[0];
+    if (!q) { toast('حدّد سؤالًا أولًا'); return; }
+    var classId = $('classSel').value;
+    if (!classId) { toast('اختر صفًا'); return; }
+    var btn = this; btn.disabled = true;
+    fetch('/api/classes/' + classId + '/questions', {
+      method: 'POST', credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: questionToText(q) }),
+    }).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'فشل الإرسال'); return d; }); })
+      .then(function () { toast('أُرسل السؤال للصف'); })
+      .catch(function (e) { toast(e.message); })
+      .then(function () { btn.disabled = false; });
+  });
+
+  $('jsonBtn').addEventListener('click', function () {
+    var data = JSON.stringify(state.questions, null, 2);
+    if (navigator.clipboard) navigator.clipboard.writeText(data).then(function () { toast('انسخنا JSON'); }, function () { toast('تعذّر النسخ'); });
+    else toast('النسخ غير متاح في هذا المتصفح');
+  });
+
+  $('dlBtn').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify(state.questions, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'questions.json';
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  });
+
+  var SAMPLE = 'الخلية هي وحدة بناء الكائن الحي. يحيط بالخلية غشاء بلازمي يتحكم في دخول المواد وخروجها. تحتوي الخلية على نواة تحمل المادة الوراثية، وتنظم النواة عمل الخلية. في السيتوبلازم تحدث معظم تفاعلات الخلية، ويحتوي السيتوبلازم على عضيات صغيرة. الميتوكوندريا عضية تنتج الطاقة اللازمة للخلية.';
+  $('sampleBtn').addEventListener('click', function () { $('source').value = SAMPLE; });
+  $('clearBtn').addEventListener('click', function () { $('source').value = ''; state.questions = []; state.selected = null; render(); $('genNote').textContent = ''; });
+  $('genBtn').addEventListener('click', generate);
+
+  initSend();
+  render();
+})();
+</script>
+</body>
+</html>
